@@ -18,7 +18,7 @@ def pytest_runtest_makereport(item, call):
 def page(request):
 
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=False)
+        browser = playwright.chromium.launch(headless=True)
         page = browser.new_page()
 
         yield page
