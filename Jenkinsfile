@@ -1,5 +1,12 @@
+
 pipeline {
     agent any
+
+    environment {
+        BASE_URL = 'https://www.saucedemo.com/'
+        APP_USERNAME = 'standard_user'
+        APP_PASSWORD = 'secret_sauce'
+    }
 
     stages {
         stage('Checkout') {
