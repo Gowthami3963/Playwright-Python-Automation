@@ -12,6 +12,5 @@ playwright==1.66.1
 pluggy==1.7.0
 Pygments==2.21.1
 pytest==9.2.0
-pytest-html==4.2.0
 pytest-metadata==3.1.1
 python-dotenv==1.2.4

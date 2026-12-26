@@ -34,11 +34,6 @@ APP_PASSWORD=secret_sauce
 pytest
 ```
 
-### Generate HTML Report
-
-```bash
-pytest --html=reports/report.html --self-contained-html
-```
 
 ### Generate Allure Report
 
