@@ -28,8 +28,15 @@ pipeline {
         stage('Run Playwright Tests') {
             steps {
                 sh '''
-                    mkdir -p reports
-                    .venv/bin/python -m pytest -v --html=reports/report.html --self-contained-html
+                    .venv/bin/python -m pytest -v
+                '''
+            }
+        }
+
+        stage('Generate Allure Report') {
+            steps {
+                sh '''
+                    npx --yes allure-commandline generate allure-results --clean -o allure-report
                 '''
             }
         }
@@ -37,7 +44,7 @@ pipeline {
 
     post {
         always {
-            archiveArtifacts artifacts: 'reports/**,screenshots/**,allure-results/**', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'allure-report/**,allure-results/**,screenshots/**', allowEmptyArchive: true
         }
     }
 }
